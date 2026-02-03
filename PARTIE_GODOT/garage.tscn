@@ -1,0 +1,161 @@
+[gd_scene load_steps=15 format=3 uid="uid://ct22naevph3ua"]
+
+[ext_resource type="Texture2D" uid="uid://ds3j0mrix5bd2" path="res://tanyvita_Plan - Copie-01.png" id="1_mjmn4"]
+[ext_resource type="Texture2D" uid="uid://b2tr3rhgr1ete" path="res://10382555.png" id="2_0jmjn"]
+[ext_resource type="Script" uid="uid://dblkwwli6a2nw" path="res://player.gd" id="3_0jmjn"]
+[ext_resource type="Texture2D" uid="uid://dt6xm2thwtifv" path="res://Sprites.png" id="3_jvn2w"]
+[ext_resource type="Texture2D" uid="uid://bakuyntqbre4h" path="res://10382282.png" id="5_3s08j"]
+[ext_resource type="Texture2D" uid="uid://bdw71ge8u3uqy" path="res://rindrina2.jpg" id="6_qfkxd"]
+[ext_resource type="Texture2D" uid="uid://ca87s30ax23r5" path="res://9875427.png" id="7_8g4m6"]
+[ext_resource type="Texture2D" uid="uid://5yhlayfw26tk" path="res://latabatra.png" id="8_qfkxd"]
+
+[sub_resource type="Animation" id="Animation_qfkxd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [14]
+}
+
+[sub_resource type="Animation" id="Animation_chw17"]
+resource_name = "bas"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.233333, 0.933333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [2, 3, 2]
+}
+
+[sub_resource type="Animation" id="Animation_8g4m6"]
+resource_name = "droite"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.433333, 0.966667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [4, 5, 6]
+}
+
+[sub_resource type="Animation" id="Animation_jvn2w"]
+resource_name = "gauche"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.433333, 0.666667, 0.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [9, 9, 10, 9, 10]
+}
+
+[sub_resource type="Animation" id="Animation_3s08j"]
+resource_name = "haut"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.266667, 0.5, 0.733333, 0.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [14, 15, 14, 13, 14]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8g4m6"]
+_data = {
+&"RESET": SubResource("Animation_qfkxd"),
+&"bas": SubResource("Animation_chw17"),
+&"droite": SubResource("Animation_8g4m6"),
+&"gauche": SubResource("Animation_jvn2w"),
+&"haut": SubResource("Animation_3s08j")
+}
+
+[node name="Garage" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+
+[node name="TanyvitaPlan-Copie-01" type="Sprite2D" parent="."]
+position = Vector2(519.444, 630.251)
+scale = Vector2(1.23406, 1.23406)
+texture = ExtResource("1_mjmn4")
+
+[node name="Voiture" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="Voiture"]
+position = Vector2(140.188, 792)
+scale = Vector2(0.201188, 0.201188)
+texture = ExtResource("2_0jmjn")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+script = ExtResource("3_0jmjn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+position = Vector2(850.188, 399)
+scale = Vector2(0.122488, 0.122488)
+texture = ExtResource("3_jvn2w")
+hframes = 4
+vframes = 4
+frame = 14
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+libraries = {
+&"": SubResource("AnimationLibrary_8g4m6")
+}
+
+[node name="10382282" type="Sprite2D" parent="."]
+position = Vector2(363.188, 792)
+scale = Vector2(0.198279, 0.198279)
+texture = ExtResource("5_3s08j")
+
+[node name="Rindrina2" type="Sprite2D" parent="."]
+position = Vector2(130.188, 136)
+scale = Vector2(0.575556, 0.575556)
+texture = ExtResource("6_qfkxd")
+
+[node name="Rindrina3" type="Sprite2D" parent="."]
+position = Vector2(389.438, 135.75)
+scale = Vector2(0.576667, 0.576667)
+texture = ExtResource("6_qfkxd")
+
+[node name="Rindrina4" type="Sprite2D" parent="."]
+position = Vector2(649.188, 136)
+scale = Vector2(0.577778, 0.577778)
+texture = ExtResource("6_qfkxd")
+
+[node name="Rindrina4" type="Sprite2D" parent="Rindrina4"]
+position = Vector2(448.433, -0.163472)
+scale = Vector2(0.999273, 0.999273)
+texture = ExtResource("6_qfkxd")
+
+[node name="9875427" type="Sprite2D" parent="."]
+position = Vector2(851.188, 165)
+scale = Vector2(0.14175, 0.14175)
+texture = ExtResource("7_8g4m6")
+
+[node name="Latabatra" type="Sprite2D" parent="."]
+position = Vector2(361, 243)
+scale = Vector2(1.2027, 0.962687)
+texture = ExtResource("8_qfkxd")

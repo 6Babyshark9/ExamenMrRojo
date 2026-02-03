@@ -1,0 +1,16 @@
+cd d:\fianarana\MrROJOEXAM\garage-simulation
+
+# Démarrer avec Docker
+docker-compose up -d --build
+
+# Installer Laravel
+docker-compose exec app composer install
+docker-compose exec app php artisan key:generate
+docker-compose exec app php artisan migrate --seed
+
+acces front end : http://localhost:3000
+API http://localhost:8000/api
+Login : admin@garage.com / password
+
+# Reconstruire uniquement le service frontend
+docker-compose up -d --build frontend
